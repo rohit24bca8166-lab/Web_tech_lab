@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account - Question 2</title>
+  <!-- External CSS Link -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Div tag to center the form on the page -->
+  <div class="center-container">
+    <form class="signup-form" id="accountForm" action="#" method="post">
+      
+      <!-- Form Header -->
+      <div class="form-header">
+        <h2>Create Account</h2>
+      </div>
+
+      <!-- Form Body -->
+      <div class="form-body">
+
+        <!-- Row 1: First name & Last name -->
+        <div class="horizontal-group">
+          <div class="form-group left">
+            <label for="firstname" class="label-title">First name *</label>
+            <input type="text" id="firstname" class="form-input" placeholder="enter your first name" required>
+          </div>
+          <div class="form-group right">
+            <label for="lastname" class="label-title">Last name</label>
+            <input type="text" id="lastname" class="form-input" placeholder="enter your last name">
+          </div>
+        </div>
+
+        <!-- Row 2: Email -->
+        <div class="form-group">
+          <label for="email" class="label-title">Email*</label>
+          <input type="email" id="email" class="form-input" placeholder="enter your email" required>
+        </div>
+
+        <!-- Row 3: Password & Confirm Password with Inline Errors -->
+        <div class="horizontal-group">
+          <div class="form-group left">
+            <label for="password" class="label-title">Password *</label>
+            <input type="password" id="password" class="form-input" placeholder="enter your password" required>
+            <small id="password-error" style="color: #e74c3c; font-size: 12px; display: none; margin-top: 4px;"></small>
+          </div>
+          <div class="form-group right">
+            <label for="confirm-password" class="label-title">Confirm Password *</label>
+            <input type="password" id="confirm-password" class="form-input" placeholder="enter your password again" required>
+            <small id="confirm-error" style="color: #e74c3c; font-size: 12px; display: none; margin-top: 4px;"></small>
+          </div>
+        </div>
+
+        <!-- Row 4: Gender & Hobbies -->
+        <div class="horizontal-group">
+          <div class="form-group left">
+            <label class="label-title">Gender:</label>
+            <div class="input-group">
+              <label for="male"><input type="radio" name="gender" value="male" id="male"> Male</label>
+              <label for="female"><input type="radio" name="gender" value="female" id="female"> Female</label>
+            </div>
+          </div>
+          <div class="form-group right">
+            <label class="label-title">Hobbies</label>
+            <div class="input-group">
+              <label><input type="checkbox" value="Music">Music</label>
+              <label><input type="checkbox" value="Sports">Sports</label>
+              <label><input type="checkbox" value="Travel">Travel</label>
+              <label><input type="checkbox" value="Movies">Movies</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 5: Source of Income & Income Slider -->
+        <div class="horizontal-group">
+          <div class="form-group left">
+            <label for="source" class="label-title">Source of Income</label>
+            <select class="form-input" id="source">
+              <option value="Employed">Employed</option>
+              <option value="Self-Employed">Self-Employed</option>
+              <option value="Unemployed">Unemployed</option>
+            </select>
+          </div>
+          <div class="form-group right">
+            <label for="experience" class="label-title">Income</label>
+            <div class="range-wrapper">
+              <input type="range" min="20" max="100" step="5" value="20" id="experience" onInput="document.getElementById('range-label').innerText = this.value + 'K';">
+              <span id="range-label">20K</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 6: Profile Picture & Age -->
+        <div class="horizontal-group">
+          <div class="form-group left">
+            <label for="choose-file" class="label-title">Upload Profile Picture</label>
+            <input type="file" id="choose-file" class="file-input">
+          </div>
+          <div class="form-group right">
+            <label for="age" class="label-title">Age</label>
+            <input type="number" min="18" max="80" value="18" id="age" class="form-input">
+          </div>
+        </div>
+
+        <!-- Row 7: Bio -->
+        <div class="form-group">
+          <label for="bio" class="label-title">Bio</label>
+          <textarea id="bio" class="form-input" rows="4"></textarea>
+        </div>
+
+        <!-- Inline Success Message -->
+        <p id="success-msg" style="color: #1bba93; font-weight: 600; font-size: 14px; display: none; text-align: center; margin-top: 8px;">
+          Account created successfully!
+        </p>
+
+      </div>
+
+      <!-- Form Footer -->
+      <div class="form-footer">
+        <button type="submit" class="btn">Create</button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Password Length & Match Validation Script -->
+  <script>
+    const form = document.getElementById("accountForm");
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirm-password");
+    const passwordError = document.getElementById("password-error");
+    const confirmError = document.getElementById("confirm-error");
+    const successMsg = document.getElementById("success-msg");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); // Prevent page reload to show inline messages
+      let isValid = true;
+
+      // Reset previous messages and borders
+      passwordError.style.display = "none";
+      confirmError.style.display = "none";
+      successMsg.style.display = "none";
+      password.style.borderColor = "#d6d6d6";
+      confirmPassword.style.borderColor = "#d6d6d6";
+
+      // 1. Check minimum password length (8 characters)
+      if (password.value.length < 8) {
+        passwordError.innerText = "Password must be at least 8 characters long.";
+        passwordError.style.display = "block";
+        password.style.borderColor = "#e74c3c";
+        password.focus();
+        isValid = false;
+      }
+
+      // 2. Check if passwords match
+      if (password.value !== confirmPassword.value) {
+        confirmError.innerText = "Passwords do not match.";
+        confirmError.style.display = "block";
+        confirmPassword.style.borderColor = "#e74c3c";
+        if (isValid) confirmPassword.focus();
+        isValid = false;
+      }
+
+      // 3. If both pass, show green borders and inline success text
+      if (isValid) {
+        password.style.borderColor = "#1bba93";
+        confirmPassword.style.borderColor = "#1bba93";
+        successMsg.style.display = "block";
+      }
+    });
+  </script>
+
+</body>
+</html>
